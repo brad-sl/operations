@@ -1,5 +1,6 @@
 model:
   default: grok-composer-2.5-fast
+  base_url: https://api.x.ai/v1
 fallback_providers:
   - provider: openrouter
     model: google/gemini-2.5-flash
@@ -77,4 +78,3 @@ browser:
   auto_local_for_private_urls: true
   cdp_url: ''
   dialog_policy: must_respond
-  dialog_timeout_s: 300

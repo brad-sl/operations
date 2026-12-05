@@ -5,7 +5,7 @@
       "BTC-USD",
       "ETH-USD",
       "INJ-USD",
-      "ICP-USD",
+      "ALGO-USD",
       "TIA-USD",
       "TON-USD",
       "LINK-USD",
@@ -185,7 +185,8 @@
       "ONDO-USD",
       "TON-USD",
       "INJ-USD",
-      "AAVE-USD"
+      "AAVE-USD",
+      "ALGO-USD"
     ],
     "rsi_event_x_probe": {
       "enabled": true,

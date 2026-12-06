@@ -132,13 +132,35 @@ def run_probe(
     """
     now = now or _utc_now()
     budget_cfg = budget_cfg or BudgetConfig()
+    # Brad GO A 2026-12-05: hard KILL freezes paid X (and dry is forced if spend requested).
+    kill_path = STATE_DIR / "rsi_event_x_probe_KILL"
+    if kill_path.exists() and (bool(spend_x) and not dry_run):
+        return {
+            "schema": SCHEMA,
+            "as_of": now.isoformat(),
+            "dry_run": True,
+            "spend_x_requested": bool(spend_x),
+            "spend_x_executed": False,
+            "place_orders": False,
+            "live_gate": "OFF",
+            "edge_class": "ATTENTION_ONLY_sensor_clock_probe",
+            "selected_pre": [],
+            "budget": {"allowed": False, "reason": "rsi_event_x_probe_KILL"},
+            "fetched": [],
+            "x_scores": {},
+            "latch_writes": {},
+            "fetch_meta": None,
+            "plain_english": "Paid X probe KILL present — no spend (Brad GO A 2026-12-05 bill bleed stop).",
+            "honesty": ["KILL file blocks paid X until removed + explicit GO."],
+            "kill": True,
+        }
     cfg = ShadowConfig(
         rsi_wash_max=float(rsi_max),
         top_k=int(top_k),
         tryout_floor=float(floor),
         place_orders=False,
         mutate_config=False,
-        spend_x=bool(spend_x) and not dry_run,
+        spend_x=bool(spend_x) and not dry_run and not kill_path.exists(),
     )
     board = build_shadow_board(cfg, now=now)
     selected = list(board.get("selected") or [])

@@ -12,7 +12,8 @@ if [[ -x "$ROOT/.venv/bin/python3" ]]; then
   PY="$ROOT/.venv/bin/python3"
 fi
 
-GO_X="${COMPOSER_GO_X:-1}"
+# Brad GO A 2026-12-05: default NO paid X (was 1). Set COMPOSER_GO_X=1 + --go-x only with explicit GO.
+GO_X="${COMPOSER_GO_X:-0}"
 FORCE=0
 EXTRA=()
 for arg in "$@"; do

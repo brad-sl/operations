@@ -150,9 +150,21 @@ class CycleCoordinator:
     def _maybe_rsi_event_x(self, runner: Phase6Runner) -> None:
         """NEEDLE-02 live floor: RSI wash → pair-only X. Budget-capped. No orders."""
         try:
+            from pathlib import Path
+
+            from phase6.core.paths import STATE_DIR
             from phase6.core.rsi_event_x_probe import run_probe
 
-            spend = str(getattr(runner, "mode", "") or "") == "live"
+            # Brad GO A 2026-12-05: no paid X while probe KILL (park / bill bleed stop).
+            if (STATE_DIR / "rsi_event_x_probe_KILL").exists():
+                return
+            # Also freeze spend when tryout seat KILL or shell freeze live — sensor only if ever re-armed dry.
+            if (STATE_DIR / "rsi_event_tryout_seat_KILL").exists() or (
+                STATE_DIR / "c_runway_shell_freeze_LIVE"
+            ).exists():
+                spend = False
+            else:
+                spend = str(getattr(runner, "mode", "") or "") == "live"
             result = run_probe(
                 dry_run=not spend,
                 spend_x=spend,

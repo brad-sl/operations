@@ -4,9 +4,9 @@ tmpfs           982M  2.8M  979M   1% /run
 /dev/sda2       146G  111G   28G  80% /
 tmpfs           4.8G     0  4.8G   0% /dev/shm
 tmpfs           5.0M  8.0K  5.0M   1% /run/lock
-tmpfs           982M  184K  982M   1% /run/user/1000
+tmpfs           982M  180K  982M   1% /run/user/1000
 tmpfs           982M  144K  982M   1% /run/user/124
                total        used        free      shared  buff/cache   available
-Mem:           9.6Gi       2.9Gi       590Mi        21Mi       6.5Gi       6.7Gi
+Mem:           9.6Gi       2.7Gi       846Mi        21Mi       6.4Gi       6.9Gi
 Swap:          3.7Gi       1.0Gi       2.7Gi
- 04:32:21 up 28 days, 14:49,  2 users,  load average: 8.88, 5.03, 3.92
+ 04:32:20 up 29 days, 14:49,  2 users,  load average: 7.85, 4.59, 3.67

@@ -7,6 +7,6 @@ tmpfs           5.0M  8.0K  5.0M   1% /run/lock
 tmpfs           982M  184K  982M   1% /run/user/1000
 tmpfs           982M  144K  982M   1% /run/user/124
                total        used        free      shared  buff/cache   available
-Mem:           9.6Gi       2.9Gi       684Mi        21Mi       6.4Gi       6.7Gi
+Mem:           9.6Gi       2.9Gi       653Mi        21Mi       6.4Gi       6.7Gi
 Swap:          3.7Gi       1.0Gi       2.7Gi
- 04:32:24 up 31 days, 14:49,  2 users,  load average: 8.05, 4.70, 3.71
+ 04:32:18 up 32 days, 14:49,  2 users,  load average: 8.01, 4.70, 3.74

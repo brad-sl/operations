@@ -387,6 +387,44 @@ def evaluate_signal_dq(
         f"run ensure_full_basket_coverage if needed."
     )
 
+    # Brad 2026-12-10: event-only sentiment law — full-basket stale_sentiment defer
+    # is expected when calendar X is off. Do not Telegram-page for sentiment-only.
+    reasons_l = str(streak.reasons or "").lower()
+    sent_only = (
+        "stale_sentiment" in reasons_l
+        and "stale_rsi" not in reasons_l
+        and "incomplete_coverage" not in reasons_l
+        and "connectivity" not in reasons_l
+        and "missing_rsi" not in reasons_l
+    )
+    event_only = True
+    try:
+        from phase6.core.pair_signals import is_event_only_sentiment
+
+        event_only = is_event_only_sentiment()
+    except Exception:
+        event_only = True
+    if sent_only and event_only:
+        state["suppressed_sentiment_only"] = {
+            "ts": now.isoformat(),
+            "fingerprint": streak.fingerprint,
+            "count": streak.count,
+            "reasons": streak.reasons,
+        }
+        save_state(state, state_path)
+        return AlertDecision(
+            should_alert=False,
+            level="ok",
+            message=(
+                f"[SIGNAL-DQ] suppressed sentiment-only defer "
+                f"(event_only X law) streak={streak.count} {coverage.summary()}"
+            ),
+            fingerprint=streak.fingerprint,
+            streak=streak,
+            coverage=coverage,
+            state=state,
+        )
+
     if not cooled:
         save_state(state, state_path)
         return AlertDecision(

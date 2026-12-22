@@ -4,11 +4,11 @@
     "pairs": [
       "BTC-USD",
       "ETH-USD",
-      "INJ-USD",
+      "AAVE-USD",
       "ALGO-USD",
       "TIA-USD",
       "TON-USD",
-      "LINK-USD",
+      "XLM-USD",
       "NEAR-USD",
       "ZEC-USD",
       "XRP-USD"
@@ -48,7 +48,8 @@
     "pair_buy_blocklist": [
       "RAVE-USD",
       "UNI-USD"
-    ]
+    ],
+    "sentiment_fetch_mode": "event_only"
   },
   "risk_management": {
     "max_daily_loss_pct": 0.02,
@@ -186,7 +187,8 @@
       "TON-USD",
       "INJ-USD",
       "AAVE-USD",
-      "ALGO-USD"
+      "ALGO-USD",
+      "XLM-USD"
     ],
     "rsi_event_x_probe": {
       "enabled": true,

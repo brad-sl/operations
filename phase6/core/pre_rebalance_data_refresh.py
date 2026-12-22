@@ -246,49 +246,73 @@ def ensure_basket_signals_ready(
     """
     Blocking pre-rebalance refresh (parallel scripts, hard cap).
     Updates runner.rsi_values from cache after refresh attempt.
+
+    Event-only sentiment (pair_signals SSOT): refresh **RSI** for the basket;
+    do **not** full-basket paid X here. Pair-scoped paid sentiment goes through
+    phase6.core.pair_signals.ensure_pair_signals after RSI qualify.
     """
     from phase6.core.paths import PROJECT_ROOT
+
+    try:
+        from phase6.core.pair_signals import is_event_only_sentiment
+
+        event_only = is_event_only_sentiment(runner=runner, root=PROJECT_ROOT)
+    except Exception:
+        event_only = True
 
     basket = list(getattr(runner, "FIXED_UNIVERSE", []))
     started = time.time()
     report = assess_basket_coverage(basket, PROJECT_ROOT)
+    report["sentiment_fetch_mode"] = "event_only" if event_only else "calendar_basket"
     runner._data_coverage = report  # type: ignore[attr-defined]
 
-    need_refresh = force_refresh or not report["complete"] or report["stale_rsi"] or report["stale_sentiment"]
+    need_rsi = force_refresh or bool(report["missing_rsi"] or report["stale_rsi"])
+    need_sent = (not event_only) and (
+        force_refresh or bool(report["missing_sentiment"] or report["stale_sentiment"])
+    )
+    need_refresh = need_rsi or need_sent
     if need_refresh:
         remaining = max(2.0, cap_sec - (time.time() - started))
         per_script = max(3.0, remaining * 0.45)
         logger.info(
-            f"[PRE-REBAL REFRESH] starting parallel (cap={cap_sec}s) missing_rsi={report['missing_rsi']} "
-            f"missing_sent={report['missing_sentiment']}"
+            f"[PRE-REBAL REFRESH] starting (cap={cap_sec}s mode={'event_only' if event_only else 'calendar'}) "
+            f"missing_rsi={report['missing_rsi']} missing_sent={report['missing_sentiment']} "
+            f"refresh_sent={need_sent}"
         )
         futures = {}
         with ThreadPoolExecutor(max_workers=2) as pool:
-            futures[pool.submit(
-                _run_refresh_script, PROJECT_ROOT, "scripts/refresh_rsi_prices.py", per_script
-            )] = "rsi"
-            futures[pool.submit(
-                _run_refresh_script, PROJECT_ROOT, "phase6/scripts/refresh_sentiment.py", per_script
-            )] = "sentiment"
-            for fut in as_completed(futures, timeout=remaining):
-                try:
-                    fut.result()
-                except Exception as exc:
-                    logger.warning(f"[PRE-REBAL REFRESH] parallel task {futures[fut]}: {exc}")
+            if need_rsi:
+                futures[pool.submit(
+                    _run_refresh_script, PROJECT_ROOT, "scripts/refresh_rsi_prices.py", per_script
+                )] = "rsi"
+            if need_sent:
+                futures[pool.submit(
+                    _run_refresh_script, PROJECT_ROOT, "phase6/scripts/refresh_sentiment.py", per_script
+                )] = "sentiment"
+            if futures:
+                for fut in as_completed(futures, timeout=remaining):
+                    try:
+                        fut.result()
+                    except Exception as exc:
+                        logger.warning(f"[PRE-REBAL REFRESH] parallel task {futures[fut]}: {exc}")
         runner._update_price_history_and_calculate_rsi()
         report = assess_basket_coverage(basket, PROJECT_ROOT)
+        report["sentiment_fetch_mode"] = "event_only" if event_only else "calendar_basket"
         runner._data_coverage = report  # type: ignore[attr-defined]
-        if report["missing_rsi"] or report["missing_sentiment"]:
+        miss_sent_od = [] if event_only else report["missing_sentiment"]
+        if report["missing_rsi"] or miss_sent_od:
             leftover = max(2.0, cap_sec - (time.time() - started))
             _refresh_missing_pairs_on_demand(
                 PROJECT_ROOT,
                 report["missing_rsi"],
-                report["missing_sentiment"],
+                miss_sent_od,
                 leftover,
             )
             runner._update_price_history_and_calculate_rsi()
             report = assess_basket_coverage(basket, PROJECT_ROOT)
+            report["sentiment_fetch_mode"] = "event_only" if event_only else "calendar_basket"
             runner._data_coverage = report  # type: ignore[attr-defined]
+
 
     elapsed = time.time() - started
     from phase6.core.rebalance_quality_gate import assess_data_readiness
@@ -296,18 +320,23 @@ def ensure_basket_signals_ready(
     data_ready, data_reasons = assess_data_readiness(runner, report)
     report["decision_ready"] = data_ready
     report["decision_block_reasons"] = data_reasons
+    report["sentiment_fetch_mode"] = "event_only" if event_only else "calendar_basket"
     enforced = bool((runner.config_dict.get("global_settings", {}) or {}).get("signal_freshness_enforced"))
-    if not report["complete"]:
-        if enforced:
-            logger.warning(
-                f"[PRE-REBAL REFRESH] incomplete coverage after {elapsed:.1f}s — "
-                f"rebalance blocked while signal_freshness_enforced: {data_reasons}"
-            )
-        else:
-            logger.warning(
-                f"[PRE-REBAL REFRESH] partial coverage after {elapsed:.1f}s — proceeding with stale flags: "
-                f"{report['per_pair']}"
-            )
+    if not data_ready:
+        logger.warning(
+            f"[PRE-REBAL REFRESH] decision not ready after {elapsed:.1f}s — "
+            f"rebalance blocked while signal_freshness_enforced={enforced}: {data_reasons}"
+        )
+    elif event_only and (report.get("stale_sentiment") or report.get("missing_sentiment")):
+        logger.info(
+            f"[PRE-REBAL REFRESH] RSI path ready in {elapsed:.1f}s (event_only; "
+            f"basket sentiment stale/missing ignored for gate) decision_ready={data_ready}"
+        )
+    elif not report["complete"]:
+        logger.warning(
+            f"[PRE-REBAL REFRESH] partial coverage after {elapsed:.1f}s — proceeding with stale flags: "
+            f"{report['per_pair']}"
+        )
     else:
         logger.info(f"[PRE-REBAL REFRESH] basket ready in {elapsed:.1f}s (decision_ready={data_ready})")
     try:

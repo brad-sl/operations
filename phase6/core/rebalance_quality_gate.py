@@ -69,19 +69,47 @@ def check_exchange_connectivity(exchange: Any, probe_pair: str = "BTC-USD") -> t
 
 
 def assess_data_readiness(runner: "Phase6Runner", coverage_report: Dict[str, Any]) -> tuple[bool, List[str]]:
-    """When signal_freshness_enforced, require full non-stale basket coverage."""
+    """When signal_freshness_enforced, require decision-ready signals.
+
+    Event-only sentiment law (pair_signals / Brad 2026-12-10):
+      - RSI freshness still enforced for the basket
+      - Full-basket stale/missing **paid** sentiment does **not** block rebalance
+      - Paid X is pair-scoped after RSI qualify (ensure_pair_signals), not calendar 2×
+    """
     if not signal_freshness_enforced(runner):
         return True, []
 
+    try:
+        from phase6.core.pair_signals import is_event_only_sentiment
+
+        event_only = is_event_only_sentiment(runner=runner)
+    except Exception:
+        event_only = True  # fail closed toward no X spam / no false stale-sent blocks
+
     reasons: List[str] = []
-    if not coverage_report.get("complete"):
-        reasons.append("incomplete_coverage")
     stale_rsi = coverage_report.get("stale_rsi") or []
     stale_sent = coverage_report.get("stale_sentiment") or []
+    missing_rsi = coverage_report.get("missing_rsi") or []
+    missing_sent = coverage_report.get("missing_sentiment") or []
+
+    if event_only:
+        # complete flag historically OR'd missing sentiment — recompute RSI-only readiness
+        if missing_rsi or stale_rsi:
+            if missing_rsi:
+                reasons.append("incomplete_coverage")
+            if stale_rsi:
+                reasons.append(f"stale_rsi:{','.join(stale_rsi[:5])}")
+        # sentiment: informational only under event_only (qualified pairs fetch later)
+        return len(reasons) == 0, reasons
+
+    if not coverage_report.get("complete"):
+        reasons.append("incomplete_coverage")
     if stale_rsi:
         reasons.append(f"stale_rsi:{','.join(stale_rsi[:5])}")
     if stale_sent:
         reasons.append(f"stale_sentiment:{','.join(stale_sent[:5])}")
+    if missing_sent and not coverage_report.get("complete"):
+        pass  # already incomplete_coverage
     if coverage_report.get("signal_complete") is False:
         reasons.append("signal_coverage_incomplete")
     return len(reasons) == 0, reasons

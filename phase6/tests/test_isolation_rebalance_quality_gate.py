@@ -22,12 +22,13 @@ class _Runner:
 def test_enforced_blocks_stale():
     r = _Runner()
     assert signal_freshness_enforced(r) is True
+    # default event_only: stale RSI still blocks (sentiment alone would not)
     ok, reasons = assess_data_readiness(
         r,
-        {"complete": False, "stale_rsi": ["BTC-USD"], "stale_sentiment": []},
+        {"complete": False, "stale_rsi": ["BTC-USD"], "stale_sentiment": [], "missing_rsi": []},
     )
     assert ok is False
-    assert "incomplete_coverage" in reasons
+    assert any("stale_rsi" in x for x in reasons)
     print("enforced_blocks_stale OK")
 
 

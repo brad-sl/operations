@@ -1,12 +1,12 @@
-Linux brad-HP-Compaq-8000-Elite-SFF-PC 7.0.0-42-generic #42~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Oct 19 14:43:01 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+Linux brad-HP-Compaq-8000-Elite-SFF-PC 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
 Filesystem      Size  Used Avail Use% Mounted on
-tmpfs           982M  2.6M  979M   1% /run
-/dev/sda2       146G  112G   28G  81% /
+tmpfs           982M  2.1M  980M   1% /run
+/dev/sda2       146G  110G   29G  80% /
 tmpfs           4.8G     0  4.8G   0% /dev/shm
 tmpfs           5.0M  8.0K  5.0M   1% /run/lock
-tmpfs           982M  184K  982M   1% /run/user/1000
+tmpfs           982M  164K  982M   1% /run/user/1000
 tmpfs           982M  144K  982M   1% /run/user/124
                total        used        free      shared  buff/cache   available
-Mem:           9.6Gi       2.9Gi       653Mi        21Mi       6.4Gi       6.7Gi
-Swap:          3.7Gi       1.0Gi       2.7Gi
- 04:32:18 up 32 days, 14:49,  2 users,  load average: 8.01, 4.70, 3.74
+Mem:           9.6Gi       3.0Gi       249Mi        30Mi       6.7Gi       6.6Gi
+Swap:          3.7Gi          0B       3.7Gi
+ 15:27:19 up 7 min,  2 users,  load average: 6.68, 5.39, 2.92

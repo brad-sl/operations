@@ -34,6 +34,8 @@ Persona: see `docs/research/CRYPTO_ANALYST_PERSONALITY.md` in the crypto-trading
 | Gap matrix | `docs/research/BACKTEST_LIVE_GAP_MATRIX.md` |
 
 ## Pitfalls
+- Run regime scorecard; fill regime_knob_map from bear/flat winners; keep shadow+drift before any live config promotion. <!-- pitfall: run-regime-scorecard-fill-regime-knob-map-from-b -->
+
 - Path B arch4 + production comparison; promotion requires gap matrix gates + shadow. <!-- pitfall: path-b-arch4-production-comparison-promotion-req -->
 
 

@@ -4,8 +4,8 @@
     "pairs": [
       "BTC-USD",
       "ETH-USD",
-      "AAVE-USD",
-      "ALGO-USD",
+      "DOGE-USD",
+      "STRK-USD",
       "TIA-USD",
       "TON-USD",
       "XLM-USD",
@@ -188,7 +188,8 @@
       "INJ-USD",
       "AAVE-USD",
       "ALGO-USD",
-      "XLM-USD"
+      "XLM-USD",
+      "STRK-USD"
     ],
     "rsi_event_x_probe": {
       "enabled": true,

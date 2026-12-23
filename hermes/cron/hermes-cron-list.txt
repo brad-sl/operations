@@ -7,26 +7,26 @@
     Name:      Daily Kanban Backup
     Schedule:  0 3 * * *
     Repeat:    ∞
-    Next run:  2026-12-23T03:00:00-08:00
+    Next run:  2026-12-24T03:00:00-08:00
     Deliver:   local
     Script:    backup-kanban.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-22T15:26:44.078833-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T03:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 12h late)
-    Execution: completed  604af57c56fc48608f73bd9c38c4465d
+    Last run:  2026-12-23T03:01:12.016539-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T03:00:00-08:00)
+    Execution: completed  39ce40c32ea7432eab97cf2f025a60d6
 
   5c1207235cf6 [active]
     Name:      rsi-15min-refresher
     Schedule:  */15 * * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:30:00-08:00
+    Next run:  2026-12-23T04:45:00-08:00
     Deliver:   local
     Script:    refresh_rsi_prices.py
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-22T15:26:51.580158-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:45:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: completed  11d1baf82cb6418bb9783dcd30237660
+    Last run:  2026-12-23T04:31:17.323913-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:30:00-08:00)
+    Execution: completed  2a925c2de62c436792ee7df700f1724c
 
   8612a817fe55 [paused]
     Name:      sentiment-30min-refresh
@@ -43,14 +43,14 @@
     Name:      daily-git-hermes-management
     Schedule:  30 4 * * *
     Repeat:    ∞
-    Next run:  2026-12-23T04:30:00-08:00
+    Next run:  2026-12-24T04:30:00-08:00
     Deliver:   local
     Script:    git-daily-management.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T04:32:38.549146-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T04:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 10h late)
-    Execution: running  a3b481629bf2465daa810a8628fe696a
+    Last run:  2026-12-22T15:27:53.380630-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:30:00-08:00)
+    Execution: running  73c0e10602a446e58dd2c19d348519b8
 
   e039d96c4732 [active]
     Name:      Phase6 Analyst Optimization Weekly
@@ -61,9 +61,9 @@
     Script:    phase6/research/run_analyst_opt_weekly.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-06T04:03:59.105438-08:00  ok
+    Last run:  2026-12-22T15:29:08.574000-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-13T04:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (9d 11h late)
-    Execution: running  0f152411510b4b2a932322872bafd1fa
+    Execution: completed  0f152411510b4b2a932322872bafd1fa
 
   bf79baababb0 [paused]
     Name:      ARCHIVED Phase6 Shadow Drift Monitor
@@ -80,14 +80,14 @@
     Name:      twice-daily-trading-intelligence-v2
     Schedule:  0 9,21 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T21:00:00-08:00
+    Next run:  2026-12-23T09:00:00-08:00
     Deliver:   local
     Script:    phase6/scripts/cron_intelligence_telegram.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T21:04:03.187264-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T09:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 6h late)
-    Execution: running  ead8f2ea11224edd933c371761dae900
+    Last run:  2026-12-22T21:02:06.328393-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T21:00:00-08:00)
+    Execution: completed  d163415414ab4553ac52b0b97fe66c61
 
   a4541bb6be69 [active]
     Name:      phase6-ops-triage-daily
@@ -98,35 +98,35 @@
     Script:    phase6/run_ops_triage_discover.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T06:02:25.347211-08:00  ok
+    Last run:  2026-12-22T15:27:24.446249-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T06:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 9h late)
-    Execution: running  cd6c4cd0c27f43739a1d2d3a741ba6dc
+    Execution: completed  cd6c4cd0c27f43739a1d2d3a741ba6dc
 
   1dfedf1dd8c9 [active]
     Name:      dashboard-live-state-5m
     Schedule:  */5 * * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:30:00-08:00
+    Next run:  2026-12-23T04:35:00-08:00
     Deliver:   local
     Script:    refresh_dashboard_live_state.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-22T15:27:05.740304-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:40:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: completed  1b1794dfe57e4b3cbf85b40d857a766c
+    Last run:  2026-12-23T04:31:15.001183-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:30:00-08:00)
+    Execution: completed  fa80ce6cba124dc79d67ca447cb1ede0
 
   8909f6a921ae [active]
     Name:      ops-issue-loop
     Schedule:  15 7,13,19 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T19:15:00-08:00
+    Next run:  2026-12-23T07:15:00-08:00
     Deliver:   local
     Script:    phase6/run_ops_issue_loop.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T19:17:02.991224-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T07:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 8h late)
-    Execution: running  d993bb6c50594fef8f948e6e8ccbd1ae
+    Last run:  2026-12-22T19:16:23.872251-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T19:15:00-08:00)
+    Execution: completed  a289f9d3501844aeaf73105faa07a1b2
 
   9505b498cd6d [active]
     Name:      llm-token-daily-rollup
@@ -137,22 +137,22 @@
     Script:    ops/llm_token_daily_rollup.py
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T05:06:07.410247-08:00  ok
+    Last run:  2026-12-22T15:27:23.659492-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T05:05:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 10h late)
-    Execution: running  17b4a5beaf5b404cb9cec3e00da1b6b7
+    Execution: completed  17b4a5beaf5b404cb9cec3e00da1b6b7
 
   5446999f1dcb [active]
     Name:      master-test-pickup-scan
     Schedule:  20 */6 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T18:20:00-08:00
+    Next run:  2026-12-23T06:20:00-08:00
     Deliver:   telegram
     Script:    run_master_test_pickup_scan.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T18:21:31.916569-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T00:20:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  bcd4ff1cff704f088b5b0ae45955c90a
+    Last run:  2026-12-23T00:21:06.239537-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T00:20:00-08:00)
+    Execution: completed  d2adfe259a7a481d931096cc3b7683db
 
   9262ae4b1f3c [active]
     Name:      master-test-pickup
@@ -163,9 +163,9 @@
     Script:    run_master_test_pickup_launch.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T09:31:42.491287-08:00  ok
+    Last run:  2026-12-22T15:27:50.263946-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T09:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 5h late)
-    Execution: claimed  7cbdc00bdaad47fb88a9ec8f37d2be71
+    Execution: completed  7cbdc00bdaad47fb88a9ec8f37d2be71
 
   608468e7e58a [active]
     Name:      analyst-test-strategy-weekly
@@ -176,9 +176,9 @@
     Script:    run_analyst_test_strategy_weekly.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-07T10:01:43.713781-08:00  ok
+    Last run:  2026-12-22T15:27:56.468732-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-14T10:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (8d 5h late)
-    Execution: claimed  2c19a0be361c4105b3586df6f7141dc2
+    Execution: completed  2c19a0be361c4105b3586df6f7141dc2
 
   02bea42a1926 [active]
     Name:      Phase6 Daily Rebalance - Morning
@@ -189,36 +189,36 @@
     Script:    phase6/scripts/cron_rebalance_live.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T09:06:06.162856-08:00  ok
+    Last run:  2026-12-22T15:28:09.884958-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T09:05:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 6h late)
-    Execution: claimed  fcddee6551c2446b88d8345f09e1d856
+    Execution: completed  fcddee6551c2446b88d8345f09e1d856
 
   79def136a313 [active]
     Name:      Phase6 Daily Rebalance - Evening
     Schedule:  5 21 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T21:05:00-08:00
+    Next run:  2026-12-23T21:05:00-08:00
     Deliver:   local
     Script:    phase6/scripts/cron_rebalance_live.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T21:06:05.793544-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T21:05:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (10d 18h late)
-    Execution: claimed  022f39619d35484ba9eec3b021cf76bc
+    Last run:  2026-12-22T21:06:02.637585-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T21:05:00-08:00)
+    Execution: completed  2e6b0085037944bb86f38371afed8285
     ⚠ Last failure at 2026-10-09T21:08:28.688030-07:00: Script exited with code 2 — recovered since
 
   ea73d1428e6c [active]
     Name:      Phase6 Deep Maintenance Brief
     Schedule:  0 3 * * *
     Repeat:    ∞
-    Next run:  2026-12-23T03:00:00-08:00
+    Next run:  2026-12-24T03:00:00-08:00
     Deliver:   local
     Script:    phase6/scripts/generate_trading_intelligence_report_cron.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T03:03:53.764163-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T03:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 12h late)
-    Execution: claimed  38a0e38d848a4606bac2ad8dd93e1d15
+    Last run:  2026-12-23T03:02:03.234745-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T03:00:00-08:00)
+    Execution: completed  4c55052e3c6445dd9c012019668cae01
 
   746aa3a9f77c [paused]
     Name:      ARCHIVED bull-reentry-layered-paper-shadow
@@ -246,13 +246,13 @@
     Name:      phase6-discovery-pipeline-shadow
     Schedule:  15 10,22 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T22:15:00-08:00
+    Next run:  2026-12-23T10:15:00-08:00
     Deliver:   local
     Script:    run_discovery_pipeline_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T22:17:28.798677-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T10:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 5h late)
-    Execution: claimed  d8e53ecd2aba4fe2a41a8f6afc92446c
+    Last run:  2026-12-22T22:16:46.287230-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T22:15:00-08:00)
+    Execution: completed  a7a4f00f5e3440c68ecd53f99fdb3600
 
   da8c3451a2b3 [active]
     Name:      phase6-basket-pick-metrics-refresh
@@ -262,9 +262,9 @@
     Deliver:   local
     Script:    refresh_basket_pick_metrics.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T12:31:58.162755-08:00  ok
+    Last run:  2026-12-22T15:28:45.045037-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T12:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 2h late)
-    Execution: claimed  7eea0e5285a744fc9f6aca6448bcb3b9
+    Execution: completed  7eea0e5285a744fc9f6aca6448bcb3b9
 
   686741bc89ba [active]
     Name:      Phase6 SL Exit Counterfactual Weekly
@@ -275,21 +275,21 @@
     Script:    phase6/research/run_sl_exit_counterfactual_report.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-06T08:31:44.252254-08:00  ok
+    Last run:  2026-12-22T15:28:40.104737-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-13T08:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (9d 6h late)
-    Execution: claimed  fa1f4ada65e04fa0a4865faee99f9aca
+    Execution: completed  fa1f4ada65e04fa0a4865faee99f9aca
 
   b970bb3247e9 [active]
     Name:      phase6-basket-swap-cf-shadow
     Schedule:  30 11,23 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T23:30:00-08:00
+    Next run:  2026-12-23T11:30:00-08:00
     Deliver:   local
     Script:    run_basket_swap_shadow_cf.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T23:36:18.845607-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T11:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 3h late)
-    Execution: claimed  f985ab86efed4b09a56d796a9d9861f4
+    Last run:  2026-12-22T23:38:44.078470-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T23:30:00-08:00)
+    Execution: completed  e3d538175a284a74b8bd0f964e02d67c
 
   e17a43bfbed6 [paused]
     Name:      phase6-x-sentiment-live-2x
@@ -307,52 +307,52 @@
     Name:      phase6-free-sentiment-shadow-2h
     Schedule:  40 */2 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T16:40:00-08:00
+    Next run:  2026-12-23T04:40:00-08:00
     Deliver:   local
     Script:    phase6/run_free_sentiment_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T22:41:38.880787-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T00:40:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 14h late)
-    Execution: claimed  ca00a2e657724776a25fa27b2df3a1b8
+    Last run:  2026-12-23T02:41:13.362527-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T02:40:00-08:00)
+    Execution: completed  6e8938c2a9f64d43a3fd3bb634483d10
 
   f14dc4b04e34 [active]
     Name:      phase6-runner-monitor-15m
     Schedule:  */15 * * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:30:00-08:00
+    Next run:  2026-12-23T04:45:00-08:00
     Deliver:   local
     Script:    phase6/run_monitor_phase6_runner.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T23:31:35.875114-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:45:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  a422800ecb47478a942ca897e5b3a612
+    Last run:  2026-12-23T04:31:15.740971-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:30:00-08:00)
+    Execution: completed  ca909962c7914ce89b1b35340cc0768a
 
   3c83e4d2232c [active]
     Name:      ops-engineer-30m
     Schedule:  */30 * * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:30:00-08:00
+    Next run:  2026-12-23T05:00:00-08:00
     Deliver:   local
     Script:    phase6/run_ops_engineer.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T23:31:35.305808-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T00:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  1117d7f930d84b4dbc6d5a411a70b5aa
+    Last run:  2026-12-23T04:31:17.507698-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:30:00-08:00)
+    Execution: completed  c3a5c97c1a8e4e4f87d10cb6e941610e
 
   387e688fc854 [active]
     Name:      kanban-backup-frequent-15m
     Schedule:  */15 * * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:30:00-08:00
+    Next run:  2026-12-23T04:45:00-08:00
     Deliver:   local
     Script:    run_backup_kanban_frequent.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T23:31:33.719998-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:45:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  6035519e9acb475ab53fa6a8be035b5b
+    Last run:  2026-12-23T04:31:16.946075-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:30:00-08:00)
+    Execution: completed  aa0746c04b4344559666e74eb3e84c31
 
   160eaa8dae79 [paused]
     Name:      ARCHIVED regime-boundary-layer-shadow-2x
@@ -380,13 +380,13 @@
     Name:      bear-ladder-promote-watch
     Schedule:  0 9,21 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T21:00:00-08:00
+    Next run:  2026-12-23T09:00:00-08:00
     Deliver:   local
     Script:    run_bear_ladder_promote_watch.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T21:02:27.420273-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T09:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 6h late)
-    Execution: claimed  05cb2ac32bdb4bbcb64ba61ea5104e8b
+    Last run:  2026-12-22T21:01:30.857148-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T21:00:00-08:00)
+    Execution: completed  50c94c592fbd446bb182001562750d3c
 
   28a45b62daf7 [active]
     Name:      phase6-basket-seat-idle-refresh
@@ -396,9 +396,9 @@
     Deliver:   local
     Script:    refresh_basket_seat_idle.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T12:36:07.545570-08:00  ok
+    Last run:  2026-12-22T15:29:32.395308-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T12:35:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 2h late)
-    Execution: claimed  2fb53f32867146e49257daa207aa09c8
+    Execution: completed  2fb53f32867146e49257daa207aa09c8
 
   e7fe6faeebe6 [paused]
     Name:      ARCHIVED shadow-tp-validation-daily
@@ -426,50 +426,50 @@
     Name:      phase6-vol-risk-scalar-shadow
     Schedule:  15 11,23 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T23:15:00-08:00
+    Next run:  2026-12-23T11:15:00-08:00
     Deliver:   local
     Script:    run_vol_risk_scalar_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T23:16:41.422373-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T11:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 4h late)
-    Execution: claimed  202b8c4f24994d829d2806c0289dfaf5
+    Last run:  2026-12-22T23:16:16.306541-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T23:15:00-08:00)
+    Execution: completed  3ac034e3c72c47f78625161f900d0e5b
 
   788e8f3c5fda [active]
     Name:      phase6-reentry-sl-tp-monitor
     Schedule:  */10 * * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:30:00-08:00
+    Next run:  2026-12-23T04:40:00-08:00
     Deliver:   telegram
     Script:    phase6_reentry_sl_tp_monitor.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T23:32:10.589002-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:40:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  7cfb46c7e1ad4fb6acf4a902a5f47f92
+    Last run:  2026-12-23T04:21:04.406881-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:30:00-08:00)
+    Execution: running  6b39cce7d14d4bf3b0f552314a100e5c
 
   94e52e254d64 [active]
     Name:      phase6-discovery-retro-board-daily
     Schedule:  0 23 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T23:00:00-08:00
+    Next run:  2026-12-23T23:00:00-08:00
     Deliver:   local
     Script:    run_discovery_retro_board.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T23:02:35.773272-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T23:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (10d 16h late)
-    Execution: claimed  d5659161da544c679b36504d9b8d6e89
+    Last run:  2026-12-22T23:02:00.682453-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T23:00:00-08:00)
+    Execution: completed  77e2fa3964134d63809c072fe4ddaa65
 
   a6b3de5d1a46 [active]
     Name:      phase6-standdown-filter-c-shadow
     Schedule:  20 11,23 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T23:20:00-08:00
+    Next run:  2026-12-23T11:20:00-08:00
     Deliver:   local
     Script:    run_standdown_filter_c_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T23:21:17.272490-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T11:20:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 4h late)
-    Execution: claimed  34766290070d4f9eaedc20e3731ea364
+    Last run:  2026-12-22T23:21:08.152123-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T23:20:00-08:00)
+    Execution: completed  809d72a9e19a4c2280325340d9f79197
 
   b38ff4aece7b [active]
     Name:      phase6-fee-tier-snapshot
@@ -479,33 +479,33 @@
     Deliver:   local
     Script:    run_fee_tier_snapshot.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T06:16:41.794227-08:00  ok
+    Last run:  2026-12-22T15:29:59.578293-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T06:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 9h late)
-    Execution: claimed  770a692a8a5b49e791650c5c89d6c838
+    Execution: completed  770a692a8a5b49e791650c5c89d6c838
 
   0c3c57b3a691 [active]
     Name:      phase6-limit-first-buy-shadow
     Schedule:  40 11,23 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T23:40:00-08:00
+    Next run:  2026-12-23T11:40:00-08:00
     Deliver:   local
     Script:    run_limit_first_buy_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T11:41:25.491011-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:40:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  d0216ec6bc1241ebaf984ef64f5f81cd
+    Last run:  2026-12-22T23:41:10.153392-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T23:40:00-08:00)
+    Execution: completed  f9fca4dc707c48a59888bc67abdc9678
 
   c4f1d982dc86 [active]
     Name:      phase6-limit-first-buy-pilot
     Schedule:  45 11,23 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T23:45:00-08:00
+    Next run:  2026-12-23T11:45:00-08:00
     Deliver:   local
     Script:    run_limit_first_buy_pilot.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T11:46:37.967939-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:45:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  a121ea49ee4043a18227428e9b2dcb5f
+    Last run:  2026-12-22T23:46:14.744071-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T23:45:00-08:00)
+    Execution: completed  0e084af389fb43058b6462b54de0faaf
 
   442949e02f36 [active]
     Name:      analyst-daily-scoreboard
@@ -516,9 +516,9 @@
     Script:    cron_analyst_daily_scoreboard.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T08:35:22.363114-08:00  ok
+    Last run:  2026-12-22T15:37:43.021433-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T08:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 6h late)
-    Execution: claimed  3da711036f4848aeace9727fc0b5f549
+    Execution: completed  3da711036f4848aeace9727fc0b5f549
 
   d8aa09257600 [active]
     Name:      analyst-daily-review
@@ -529,9 +529,9 @@
     Script:    cron_analyst_daily_review.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T10:17:02.759870-08:00  ok
+    Last run:  2026-12-22T15:37:46.733723-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T10:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 5h late)
-    Execution: claimed  aaa6981a4e6d4538b7ec6eef0368ad78
+    Execution: completed  aaa6981a4e6d4538b7ec6eef0368ad78
 
   dd16da710656 [active]
     Name:      phase6-tcs-shadow-would-block
@@ -542,107 +542,107 @@
     Script:    run_tcs_shadow_would_block.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T12:26:16.239236-08:00  ok
+    Last run:  2026-12-22T15:30:13.799460-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T12:25:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 3h late)
-    Execution: claimed  46581bd7f1214dd9832b3281111a8945
+    Execution: completed  46581bd7f1214dd9832b3281111a8945
 
   539424468b36 [active]
     Name:      phase6-adanos-reddit-shadow-2x
     Schedule:  35 8,20 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T20:35:00-08:00
+    Next run:  2026-12-23T08:35:00-08:00
     Deliver:   local
     Script:    run_adanos_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T20:36:08.595782-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T08:35:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 6h late)
-    Execution: claimed  0b7b9921918548ff97e78fe0d8bc156b
+    Last run:  2026-12-22T20:36:04.783427-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T20:35:00-08:00)
+    Execution: completed  46f2b05d56ff42fbb74cd06cb3fa574f
 
   94714e377b1d [active]
     Name:      phase6-goldilocks-swap-shadow
     Schedule:  20 10,22 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T22:20:00-08:00
+    Next run:  2026-12-23T10:20:00-08:00
     Deliver:   local
     Script:    run_goldilocks_swap_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T22:21:19.237286-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T10:20:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 5h late)
-    Execution: claimed  0797e2c77b7e47e3b51268708cbc465c
+    Last run:  2026-12-22T22:21:08.055729-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T22:20:00-08:00)
+    Execution: completed  7d3e0770c6614383ae01f865c883ef1b
 
   4820db3bc794 [active]
     Name:      phase6-tryout-scale-up-shadow
     Schedule:  35 9,15,21 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:35:00-08:00
+    Next run:  2026-12-23T09:35:00-08:00
     Deliver:   local
     Script:    run_tryout_scale_up_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T21:36:05.603484-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T09:35:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 5h late)
-    Execution: claimed  12c633a8c69540429a896a949801e787
+    Last run:  2026-12-22T21:36:03.340052-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T21:35:00-08:00)
+    Execution: completed  63fe1cdbfb3f42b8bc719d558211c80f
 
   0b001e3bd2d5 [active]
     Name:      phase6-reddit-reading-live-bridge
     Schedule:  15 */2 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T16:15:00-08:00
+    Next run:  2026-12-23T06:15:00-08:00
     Deliver:   local
     Script:    run_reddit_reading_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T22:18:01.170583-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T00:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  e80c649edbbc4c628cbea55239c52c17
+    Last run:  2026-12-23T04:18:01.221996-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:15:00-08:00)
+    Execution: completed  65d650b188b74ecf832baee8e6c51dd4
 
   376727e61698 [active]
     Name:      pre-ship-quality-nightly
     Schedule:  15 4 * * *
     Repeat:    ∞
-    Next run:  2026-12-23T04:15:00-08:00
+    Next run:  2026-12-24T04:15:00-08:00
     Deliver:   telegram
     Script:    pre_ship_quality_nightly.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T04:16:59.244823-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T04:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 11h late)
-    Execution: claimed  1ccbc6ec169b45c2a99959cbf628d605
+    Last run:  2026-12-23T04:16:22.932455-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:15:00-08:00)
+    Execution: completed  1af0a53ab4b846938c023a861db2a0df
 
   288861ca6d2d [active]
     Name:      phase6-fee-tier-drift-watch
     Schedule:  20 6,18 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T18:20:00-08:00
+    Next run:  2026-12-23T06:20:00-08:00
     Deliver:   telegram
     Script:    run_fee_tier_drift_watch.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T18:21:38.626626-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T06:20:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 9h late)
-    Execution: claimed  a764716a6c424c7fafff251e3514f312
+    Last run:  2026-12-22T18:21:13.794692-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T18:20:00-08:00)
+    Execution: completed  fecf7e454b2949a48b66686945fa397d
 
   353a8ca93150 [active]
     Name:      phase6-regime-arm-switch
     Schedule:  40 11,23 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T23:40:00-08:00
+    Next run:  2026-12-23T11:40:00-08:00
     Deliver:   origin
     Script:    run_regime_arm_switch.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T11:41:28.888565-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:40:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  219e632258834a9886eadfd30a372e45
+    Last run:  2026-12-22T23:41:13.350402-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T23:40:00-08:00)
+    Execution: completed  556d6465d3334b43a2787265a731edc1
 
   1f1c74e239fc [active]
     Name:      mail-batch-c-progress-ping
     Schedule:  */15 * * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:30:00-08:00
+    Next run:  2026-12-23T04:45:00-08:00
     Deliver:   origin
     Script:    mail_batch_c_first_move_ping.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T23:32:07.685290-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:45:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  6a73777351fa4a97ad90e523db838d56
+    Last run:  2026-12-23T04:16:26.185495-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:30:00-08:00)
+    Execution: claimed  68efc640d0f34659aa7cce64c21a9195
 
   544d69455a78 [active]
     Name:      mail-inbox-weekly-age-180d
@@ -652,9 +652,9 @@
     Deliver:   origin
     Script:    run_mail_weekly_age.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-06T05:33:04.339609-08:00  ok
+    Last run:  2026-12-22T15:32:47.491619-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-13T05:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (9d 9h late)
-    Execution: claimed  e78f77d6695f4c6eaac0b7cfbee71a9a
+    Execution: completed  e78f77d6695f4c6eaac0b7cfbee71a9a
 
   63cc2c821018 [active]
     Name:      phase6-platform-metrics-spine
@@ -664,9 +664,9 @@
     Deliver:   telegram
     Script:    run_platform_metrics_spine.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T07:46:48.469747-08:00  ok
+    Last run:  2026-12-22T15:31:02.748443-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T07:45:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 7h late)
-    Execution: claimed  16092f3c76a34d5781a81a7a21b01c49
+    Execution: completed  16092f3c76a34d5781a81a7a21b01c49
 
   af423d285b52 [active]
     Name:      phase6-promote-graduation-chart
@@ -676,45 +676,45 @@
     Deliver:   telegram
     Script:    run_promote_graduation_chart.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T12:41:31.246298-08:00  ok
+    Last run:  2026-12-22T15:31:15.311557-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T12:40:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 2h late)
-    Execution: claimed  3c881f0b0e1340ea8f535f92dae5c743
+    Execution: completed  3c881f0b0e1340ea8f535f92dae5c743
 
   5036cfdbc289 [active]
     Name:      phase6-regime-arm-switch-metrics
     Schedule:  50 11,23 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T23:50:00-08:00
+    Next run:  2026-12-23T11:50:00-08:00
     Deliver:   local
     Script:    run_regime_arm_switch_metrics.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T11:51:13.568970-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:50:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  3c34154ba888400598d3b9fdfa97aed6
+    Last run:  2026-12-22T23:51:05.325494-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T23:50:00-08:00)
+    Execution: completed  031e73f3781647679f3241eca14580e1
 
   36a4ade79e1c [active]
     Name:      phase6-rsi-event-x-tryout-shadow
     Schedule:  20 7,11,15,19 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T19:20:00-08:00
+    Next run:  2026-12-23T07:20:00-08:00
     Deliver:   local
     Script:    run_rsi_event_x_tryout_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T19:21:19.063443-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T07:20:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 8h late)
-    Execution: claimed  7f7bcc3b3bc347a184aa93d9221d90c3
+    Last run:  2026-12-22T19:21:05.656725-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T19:20:00-08:00)
+    Execution: completed  0770e46e4d884eacb5b7018517b9c253
 
   5bd102bfd07e [active]
     Name:      phase6-knife-filter-shadow
     Schedule:  30 7,19 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T19:30:00-08:00
+    Next run:  2026-12-23T07:30:00-08:00
     Deliver:   local
     Script:    run_knife_filter_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T19:32:19.891471-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T07:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 7h late)
-    Execution: claimed  bf80b120542146c98d962c73acd63453
+    Last run:  2026-12-22T19:31:29.382319-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T19:30:00-08:00)
+    Execution: completed  e4fdcb9ecb8e432db74337ea5e127e78
 
   add99697003d [paused]
     Name:      phase6-rsi-event-x-probe
@@ -731,25 +731,25 @@
     Name:      phase6-rebalance-x-candidates-measure
     Schedule:  50 8,20 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T20:50:00-08:00
+    Next run:  2026-12-23T08:50:00-08:00
     Deliver:   local
     Script:    run_rebalance_x_candidates.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T20:51:24.239307-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T08:50:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 6h late)
-    Execution: claimed  4ffa2067c8044e36a9929b937745e7a7
+    Last run:  2026-12-22T20:51:08.249491-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T20:50:00-08:00)
+    Execution: completed  2b48d8dbe7474ed89d4c5cee00dfebc4
 
   172f3773f8b9 [active]
     Name:      phase6-jev-lab-shadow
     Schedule:  30 7,11,15,19 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:30:00-08:00
+    Next run:  2026-12-23T07:30:00-08:00
     Deliver:   local
     Script:    run_jev_lab_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T19:32:21.667639-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T07:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 7h late)
-    Execution: claimed  0ce101add05e45d6a4d02161cf4fbbe0
+    Last run:  2026-12-22T19:31:30.370025-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T19:30:00-08:00)
+    Execution: completed  0ad6ebb8278f4bb0a8fea6286fe00b04
     ⚠ Last failure at 2026-11-07T19:30:54.932820-08:00: Script exited with code 1 — recovered since
 
   dd97aa3db5f6 [active]
@@ -760,47 +760,47 @@
     Deliver:   local
     Script:    run_daily_dose_jev_ranker.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T07:17:10.675889-08:00  ok
+    Last run:  2026-12-22T15:32:20.027520-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T07:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 8h late)
-    Execution: claimed  94d9fd32762544db91161d369061b838
+    Execution: completed  94d9fd32762544db91161d369061b838
 
   5e2dd4ddfa96 [active]
     Name:      phase6-free-rss-jev-materiality
     Schedule:  50 */2 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T16:50:00-08:00
+    Next run:  2026-12-23T04:50:00-08:00
     Deliver:   local
     Script:    run_free_rss_jev_materiality.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T22:51:39.519328-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T00:50:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 14h late)
-    Execution: claimed  98fc4a2909d049db9ef6396ae6a88655
+    Last run:  2026-12-23T02:51:11.216451-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T02:50:00-08:00)
+    Execution: completed  725d499e678242f3b03d89dfd9294955
 
   8f630f557058 [active]
     Name:      trial-closeout-watch
     Schedule:  20 9,18 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T18:20:00-08:00
+    Next run:  2026-12-23T09:20:00-08:00
     Deliver:   telegram
     Skills:    analyst-trial-report
     Script:    run_trial_closeout_watch.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T18:21:37.653326-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T09:20:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 6h late)
-    Execution: claimed  c2cc98fb89294acd92c9265a1605cd54
+    Last run:  2026-12-22T18:21:14.721114-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T18:20:00-08:00)
+    Execution: completed  efc5ebf207bf40fa91fcff2e6629fa67
 
   229007957afb [active]
     Name:      phase6-tryout-scale-up-live-approval
     Schedule:  40 9,15,21 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:40:00-08:00
+    Next run:  2026-12-23T09:40:00-08:00
     Deliver:   telegram
     Skills:    phase6-luck-ladder-refine, phase6-cron-reliability
     Script:    run_tryout_scale_up_live_approval.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T21:41:16.467892-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T09:40:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 5h late)
-    Execution: claimed  9deb83c7a6c84b51965d23e300d1b49c
+    Last run:  2026-12-22T21:41:06.190017-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T21:40:00-08:00)
+    Execution: completed  a9ea26a1c26a4d3ba898c1d667148a8f
 
   2c2a52981860 [active]
     Name:      phase6-regime-climate-weather
@@ -810,21 +810,21 @@
     Deliver:   local
     Script:    run_regime_climate_weather.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T07:51:14.545713-08:00  ok
+    Last run:  2026-12-22T15:32:36.649061-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T07:50:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 7h late)
-    Execution: claimed  08c6333a26204f0688ca9a1047670a6d
+    Execution: completed  08c6333a26204f0688ca9a1047670a6d
 
   f3f0f8c8d94e [active]
     Name:      phase6-bull-reentry-layered-paper
     Schedule:  10 8,20 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T20:10:00-08:00
+    Next run:  2026-12-23T08:10:00-08:00
     Deliver:   local
     Script:    run_bull_reentry_layered_paper_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T20:11:17.641152-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T08:10:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 7h late)
-    Execution: claimed  81af1f3e849046a0a6b393590d5423c7
+    Last run:  2026-12-22T20:11:05.138215-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T20:10:00-08:00)
+    Execution: completed  85136d885ba04affa3448e7a749cf23f
 
   c2753e10a9c9 [active]
     Name:      phase6-marketdata-btc-1d
@@ -834,21 +834,21 @@
     Deliver:   local
     Script:    run_marketdata_btc_1d.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T07:41:43.689272-08:00  ok
+    Last run:  2026-12-22T15:34:09.646284-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T07:40:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 7h late)
-    Execution: claimed  562508a302c3481ba6ee7b7c80f2c905
+    Execution: completed  562508a302c3481ba6ee7b7c80f2c905
 
   e8c0876dab79 [active]
     Name:      phase6-jev-select-few-cf
     Schedule:  15 8,14,20 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T20:15:00-08:00
+    Next run:  2026-12-23T08:15:00-08:00
     Deliver:   local
     Script:    run_jev_select_few_cf.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T20:17:16.109032-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T08:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 7h late)
-    Execution: claimed  26ee639698c54e9b9abecf90a9e210f4
+    Last run:  2026-12-22T20:16:28.837769-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T20:15:00-08:00)
+    Execution: completed  b7577aeb3be94d09840404d2270d478c
 
   62e93f0b798e [active]
     Name:      phase6-jev-select-few-cf-weekly
@@ -858,21 +858,21 @@
     Deliver:   telegram
     Script:    run_jev_select_few_cf_weekly.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-06T18:32:16.480818-08:00  ok
+    Last run:  2026-12-22T15:33:03.402734-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-13T18:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (8d 20h late)
-    Execution: claimed  906b13cc649c4a5f8187a8a8f20988b3
+    Execution: completed  906b13cc649c4a5f8187a8a8f20988b3
 
   73a054b7704b [active]
     Name:      phase6-rsi-event-tryout-seat-composer
     Schedule:  2,17,32,47 * * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:32:00-08:00
+    Next run:  2026-12-23T04:32:00-08:00
     Deliver:   telegram
     Script:    run_rsi_event_tryout_seat_composer.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T23:33:00.157881-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-10T23:47:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  21073bf59ab1470ca61d1df36018df3d
+    Last run:  2026-12-23T04:18:03.166779-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:17:00-08:00)
+    Execution: completed  35f7fe937d0b4de49b784edc13ecc768
 
   799fee5da628 [active]
     Name:      phase6-pair-funnel-dwell-monthly
@@ -893,9 +893,9 @@
     Deliver:   local
     Script:    phase6/cron_pair_lifecycle_by_class.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-07T07:41:20.795416-08:00  ok
+    Last run:  2026-12-22T15:33:13.047948-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-14T07:40:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (8d 7h late)
-    Execution: claimed  7ee09662addb43e6a8009b93ec5376c6
+    Execution: completed  7ee09662addb43e6a8009b93ec5376c6
 
   453271b7f89f [active]
     Name:      phase6-pair-lifecycle-by-class-monthly
@@ -912,39 +912,39 @@
     Name:      phase6-tryout-scale-window-board
     Schedule:  45 9,15,21 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:45:00-08:00
+    Next run:  2026-12-23T09:45:00-08:00
     Deliver:   telegram
     Skills:    phase6-cron-reliability, phase6-risk-sizing-research
     Script:    run_tryout_scale_window_board.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T21:46:55.602368-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T09:45:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 5h late)
-    Execution: claimed  f414110f9bc84900b588dc4f820c8773
+    Last run:  2026-12-22T21:46:18.714915-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T21:45:00-08:00)
+    Execution: completed  44e1fb3286734e3785d069acb1e5e9d3
 
   a0e2baebfd91 [active]
     Name:      phase6-tryout-money-arms-monitor-7d
     Schedule:  15 8,12,16,20 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T16:15:00-08:00
+    Next run:  2026-12-23T08:15:00-08:00
     Deliver:   telegram
     Script:    run_tryout_money_arms_monitor.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T20:17:17.086851-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T08:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 7h late)
-    Execution: claimed  f0d95418f00042c6a07e123c89f37028
+    Last run:  2026-12-22T20:16:32.797986-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T20:15:00-08:00)
+    Execution: completed  1d4736e132f0442e88c2aef785d4e3a3
 
   8bb7a546518d [active]
     Name:      phase6-membership-manager
     Schedule:  5 10,16,22 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T16:05:00-08:00
+    Next run:  2026-12-23T10:05:00-08:00
     Deliver:   telegram
     Script:    run_membership_manager.sh
     Mode:      no-agent (script stdout delivered directly)
-    Last run:  2026-12-10T22:06:10.388095-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T10:05:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 5h late)
-    Execution: claimed  565ccbbf3b1e46bca79623047b20221c
+    Last run:  2026-12-22T22:06:07.032196-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-22T22:05:00-08:00)
+    Execution: completed  2ed8673b22b54634a3eb22da6ff31eef
 
   6752ed0b0dec [active]
     Name:      phase6-analyst-weekly-trade-review
@@ -955,9 +955,9 @@
     Skills:    crypto-analyst-scenario-run, phase6-analyst-daily-review, phase6-risk-sizing-research, phase6-capital-and-dashboard-kpis
     Script:    run_analyst_weekly_trade_review.sh
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-06T17:08:45.933538-08:00  ok
+    Last run:  2026-12-22T15:43:37.136289-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-13T17:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (8d 22h late)
-    Execution: claimed  46ec248da32847c1b3c60ac172d6f55d
+    Execution: completed  46ec248da32847c1b3c60ac172d6f55d
 
   5ee314156b93 [active]
     Name:      phase6-daily-dose-plain-summary
@@ -968,35 +968,35 @@
     Script:    run_daily_dose_novice_summary_cron.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T08:17:32.217083-08:00  ok
+    Last run:  2026-12-22T15:34:16.036845-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T08:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 7h late)
-    Execution: claimed  efbfee079660459cb2958741e9835551
+    Execution: completed  efbfee079660459cb2958741e9835551
 
   27d964f68676 [active]
     Name:      phase6-dig-out-shadow-board
     Schedule:  15 */2 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T16:15:00-08:00
+    Next run:  2026-12-23T06:15:00-08:00
     Deliver:   local
     Script:    phase6/run_dig_out_shadow_board.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T22:17:19.871053-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T00:15:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  c33c67caac294c4182931a6d7cbfcd91
+    Last run:  2026-12-23T04:16:28.720245-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:15:00-08:00)
+    Execution: completed  23361e2180ed4135a40c89bc420f3783
 
   8fb582f126f7 [active]
     Name:      phase6-sl-width-would-arm-shadow
     Schedule:  25 */2 * * *
     Repeat:    ∞
-    Next run:  2026-12-22T16:25:00-08:00
+    Next run:  2026-12-23T06:25:00-08:00
     Deliver:   local
     Script:    phase6/run_sl_width_would_arm_shadow.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T22:26:08.022709-08:00  ok
-    Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-11T00:25:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (11d 15h late)
-    Execution: claimed  b7fb4ebca21148ffb8e04a26f243223b
+    Last run:  2026-12-23T04:26:02.441167-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:25:00-08:00)
+    Execution: completed  dbe4e2642c2d4f878a4cf4bbc1529d51
 
   20150230dfca [active]
     Name:      phase6-dig-out-sunday-prod-followup
@@ -1006,9 +1006,9 @@
     Deliver:   origin
     Skills:    phase6-ops-one-call, offline-strategy-honesty, trading-config-path-integrity
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-06T08:04:31.925844-08:00  ok
+    Last run:  2026-12-22T15:37:01.261532-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-13T08:00:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (9d 7h late)
-    Execution: claimed  db4d5bdf8eee46a4b97510b1837d07f9
+    Execution: completed  db4d5bdf8eee46a4b97510b1837d07f9
 
   719129a41e69 [active]
     Name:      phase6-bank-trail-while-green-sunday
@@ -1019,20 +1019,20 @@
     Skills:    offline-strategy-honesty, phase6-exit-automation, trading-config-path-integrity
     Script:    run_bank_trail_while_green_sunday.sh
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-06T16:33:04.651877-08:00  ok
+    Last run:  2026-12-22T15:35:59.200958-08:00  ok
     Dispatch:  ⚠ catch-up after missed fire: scheduled 2026-12-13T16:30:00-08:00, ran 2026-12-22T15:25:47.886550-08:00 (8d 22h late)
-    Execution: claimed  8d1f4ebd42d2419c8451427db9fb7802
+    Execution: completed  8d1f4ebd42d2419c8451427db9fb7802
 
   1f4dd499e802 [active]
     Name:      phase6-crash-cascade-tripwire-15m
     Schedule:  */15 * * * *
     Repeat:    ∞
-    Next run:  2026-12-22T15:30:00-08:00
+    Next run:  2026-12-23T04:45:00-08:00
     Deliver:   local
     Script:    run_crash_cascade_tripwire_tick.sh
     Mode:      no-agent (script stdout delivered directly)
     Workdir:   /home/brad/projects/crypto-trading-bot
-    Last run:  2026-12-10T23:32:06.824068-08:00  ok
-    Dispatch:  on time (scheduled 2026-12-10T23:30:00-08:00)
-    Execution: missed  8dbe163122ac41478af010bd1baddbf2
+    Last run:  2026-12-23T04:16:29.192085-08:00  ok
+    Dispatch:  on time (scheduled 2026-12-23T04:30:00-08:00)
+    Execution: claimed  1a5c33d790154d70b789159e0d77b1f1
 
